@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-calc
+  namespace: simple-calc
+  labels:
+    app: simple-calc
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: simple-calc
+  template:
+    metadata:
+      labels:
+        app: simple-calc
+    spec:
+      containers:
+        - name: simple-calc
+          # Using Docker Hub image for production. Replace if you want a different tag.
+          image: maham201/simple-calc:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            limits:
+              cpu: "200m"
+              memory: "256Mi"
+            requests:
+              cpu: "50m"
+              memory: "64Mi"

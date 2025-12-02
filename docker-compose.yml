@@ -1,0 +1,9 @@
+version: "3.8"
+services:
+  web:
+    build: .
+    image: simple-calc:local
+    container_name: simple-calc
+    ports:
+      - "8080:80"
+    restart: unless-stopped

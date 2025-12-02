@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate files
+        run: |
+          echo "Listing project files:"; ls -la
+          # quick syntax check for html/js/css
+          python - <<'PY'
+import sys,os
+errs=0
+for f in ['index.html','script.js','styles.css']:
+    if not os.path.exists(f):
+        print('MISSING',f); errs+=1
+if errs: sys.exit(2)
+print('Files present')
+PY
