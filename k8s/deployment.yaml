@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: simple-calc
-          # Using the Docker Hub image. Replace with your image if needed.
-          image: maham201/simple-calc:latest
+          # Use locally built image for local cluster deployments
+          image: simple-calc:local
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

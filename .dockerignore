@@ -1,0 +1,8 @@
+# ignore common files
+.git
+node_modules
+*.log
+.DS_Store
+Dockerfile
+.dockerignore
+README.md

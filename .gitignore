@@ -1,8 +1,17 @@
+# Node
 node_modules/
-.DS_Store
+npm-debug.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Docker
+*.tar
+
+# VSCode
 .vscode/
-.env
-dist/
-*.log
-.dockerignore
-/.git
+
+# OS files
+.DS_Store
+Thumbs.db
