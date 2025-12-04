@@ -1,13 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: simple-calc
-  namespace: simple-calc
+  name: kube-lab-service
 spec:
   selector:
-    app: simple-calc
+    app: kube-lab-app
+  type: NodePort
   ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 80
-  type: ClusterIP
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080
